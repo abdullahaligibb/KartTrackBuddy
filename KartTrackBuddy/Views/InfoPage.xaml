@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.InfoPage"
+    Title="Info">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Padding="20,14" Spacing="14">
+
+            <Image Source="logo.png"
+                   HeightRequest="90"
+                   HorizontalOptions="Center"
+                   Margin="0,8,0,0" />
+
+            <Label Text="KartTrack Buddy"
+                   Style="{StaticResource BrandHeader}"
+                   Margin="0,6,0,0" />
+
+            <Label Text="Lap-Time Tracker für Kartfahrer – schnell erfassen, sauber auswerten, gezielt verbessern."
+                   TextColor="{DynamicResource SteelGray}"
+                   Opacity="0.85"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   FontSize="{DynamicResource UiLabelSize}"
+                   Margin="0,0,0,10" />
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="0"
+                   HasShadow="False"
+                   Margin="0,6,0,6">
+
+                <Image Source="kart.png"
+                       HeightRequest="180"
+                       Aspect="AspectFill"
+                       HorizontalOptions="Fill" />
+
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="16"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Was kann die App?"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontAttributes="Bold"
+                           FontSize="{DynamicResource UiTitleSize}" />
+
+                    <Label Text="• Rundenzeit erfassen (Strecke, Datum, Zeit, Umgebung, Kart-Nummer optional)"
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                    <Label Text="• Validierung: ungültige Eingaben werden direkt angezeigt"
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                    <Label Text="• Übersicht aller Einträge inkl. Filter (Strecke, Zeitraum, Indoor)"
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                    <Label Text="• Bestätigungsseite mit Zusammenfassung nach erfolgreichem Speichern"
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="16"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Hinweise zur Nutzung"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontAttributes="Bold"
+                           FontSize="{DynamicResource UiTitleSize}" />
+
+                    <Label Text="Zeitformat: mm:ss.ms (z.B. 1:02.34 oder 12:34.22)"
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                    <Label Text="Kart-Nummer ist optional (1–99)."
+                           TextColor="{DynamicResource SteelGray}"
+                           Opacity="0.85"
+                           FontSize="{DynamicResource UiLabelSize}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="16"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Links"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontAttributes="Bold"
+                           FontSize="{DynamicResource UiTitleSize}" />
+
+                    <Button Text="Karting-Regeln / Tipps (Web)"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnOpenKartingTipsClicked" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="{Binding AppMetaText}"
+                   TextColor="{DynamicResource SteelGray}"
+                   Opacity="0.55"
+                   FontSize="{DynamicResource UiSmallSize}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,6,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

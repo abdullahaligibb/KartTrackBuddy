@@ -1,0 +1,96 @@
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:KartTrackBuddy.Views"
+       x:Class="KartTrackBuddy.AppShell"
+       FlyoutBehavior="Flyout"
+       BackgroundColor="{DynamicResource BgBlack}"
+       FlyoutBackgroundColor="{DynamicResource CardDark}"
+       ForegroundColor="{DynamicResource SteelGray}"
+       TitleColor="{DynamicResource SteelGray}"
+       DisabledColor="{DynamicResource FieldStroke}"
+       UnselectedColor="{DynamicResource SteelGray}">
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Border Margin="10,4"
+                    Padding="14,12"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="4,*"
+                      ColumnSpacing="14">
+                    <BoxView Grid.Column="0"
+                             BackgroundColor="{DynamicResource ElectricBlue}"
+                             WidthRequest="3"
+                             CornerRadius="2"
+                             Opacity="0.8" />
+                    <Label Grid.Column="1"
+                           Text="{Binding Title}"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontSize="{DynamicResource UiLabelSize}"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource FlyoutItemHighlight}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                    <VisualStateGroup x:Name="SelectionStates">
+                        <VisualState x:Name="Unselected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource FlyoutItemHighlight}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Border>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="Home" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Neue Rundenzeit" Route="addlap">
+        <ShellContent ContentTemplate="{DataTemplate views:AddLapTimePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Meine Zeiten" Route="times">
+        <ShellContent ContentTemplate="{DataTemplate views:MyTimesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Statistik" Route="statistics" Icon="kart.png">
+        <ShellContent ContentTemplate="{DataTemplate views:StatisticsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Info" Route="info">
+        <ShellContent ContentTemplate="{DataTemplate views:InfoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="FAQ" Route="faq">
+        <ShellContent ContentTemplate="{DataTemplate views:FaqPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Einstellungen" Route="settings">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

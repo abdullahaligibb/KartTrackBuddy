@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.AddLapTimePage"
+    Title="{Binding PageTitle}">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Spacing="14" Padding="20,14">
+
+            <Label Text="{Binding PageTitle}"
+                   Style="{StaticResource TitleText}"
+                   Margin="0,0,0,4" />
+
+            <Label Text="Strecke"
+                   Style="{StaticResource FieldLabel}"
+                   Margin="0,12,0,6" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Border Style="{StaticResource FieldContainer}" Grid.Column="0">
+                    <Picker ItemsSource="{Binding Tracks}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedTrack}"
+                            Style="{StaticResource PickerInField}" />
+                </Border>
+
+                <Button Text="+"
+                        Grid.Column="1"
+                        Command="{Binding AddTrackCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        Padding="0"
+                        FontSize="24"
+                        VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="Datum"
+                   Style="{StaticResource FieldLabel}"
+                   Margin="0,12,0,6" />
+
+            <Border Style="{StaticResource FieldContainer}">
+                <DatePicker Date="{Binding SelectedDate}"
+                            Style="{StaticResource DatePickerInField}" />
+            </Border>
+
+            <Label Text="Umgebung"
+                   Style="{StaticResource FieldLabel}"
+                   Margin="0,12,0,6" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                <Frame Grid.Column="0"
+                       Style="{StaticResource SegmentFrame}"
+                       BackgroundColor="{Binding Source={x:Reference IndoorRb}, Path=IsChecked, Converter={StaticResource BoolToBlueConverter}}"
+                       HeightRequest="52">
+
+                    <RadioButton x:Name="IndoorRb"
+                                 Content="Indoor"
+                                 GroupName="env"
+                                 IsChecked="{Binding IsIndoor, Mode=OneWay}"
+                                 CheckedChanged="Indoor_CheckedChanged"
+                                 FontSize="{DynamicResource UiLabelSize}"
+                                 TextColor="{DynamicResource ButtonText}"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center" />
+                </Frame>
+
+                <Frame Grid.Column="1"
+                       Style="{StaticResource SegmentFrame}"
+                       BackgroundColor="{Binding Source={x:Reference OutdoorRb}, Path=IsChecked, Converter={StaticResource BoolToBlueConverter}}"
+                       HeightRequest="52">
+
+                    <RadioButton x:Name="OutdoorRb"
+                                 Content="Outdoor"
+                                 GroupName="env"
+                                 IsChecked="{Binding IsOutdoor, Mode=OneWay}"
+                                 CheckedChanged="Outdoor_CheckedChanged"
+                                 FontSize="{DynamicResource UiLabelSize}"
+                                 TextColor="{DynamicResource ButtonText}"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center" />
+                </Frame>
+
+            </Grid>
+
+            <Label Text="Rundenzeit (Format m:ss.ff oder m:ss.fff)"
+                   Style="{StaticResource FieldLabel}"
+                   Margin="0,12,0,6" />
+
+            <Border Style="{StaticResource FieldContainer}">
+                <Entry Placeholder="mm:ss.ms"
+                       Text="{Binding LapTimeText}"
+                       Keyboard="Text"
+                       Style="{StaticResource EntryInField}" />
+            </Border>
+
+            <Label Text="UngÃ¼ltiges Zeitformat (z.B. 1:02.34)"
+                   IsVisible="{Binding ShowTimeError}"
+                   TextColor="{DynamicResource ErrorText}"
+                   FontSize="{DynamicResource UiSmallSize}"
+                   Margin="0,4,0,0" />
+
+            <Label Text="Kart-Nummer (optional 1â€“99)"
+                   Style="{StaticResource FieldLabel}"
+                   Margin="0,12,0,6" />
+
+            <Border Style="{StaticResource FieldContainer}">
+                <Entry Placeholder="z.B. 42"
+                       Text="{Binding KartNumberText}"
+                       Keyboard="Numeric"
+                       Style="{StaticResource EntryInField}" />
+            </Border>
+
+            <Label Text="Kart-Nummer muss zwischen 1 und 99 liegen."
+                   IsVisible="{Binding ShowKartError}"
+                   TextColor="{DynamicResource ErrorText}"
+                   FontSize="{DynamicResource UiSmallSize}"
+                   Margin="0,4,0,0" />
+
+            <Button Text="Speichern"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding CanSave}"
+                    Margin="0,18,0,0" />
+
+            <Button Text="Abbrechen"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnCancelClicked"
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

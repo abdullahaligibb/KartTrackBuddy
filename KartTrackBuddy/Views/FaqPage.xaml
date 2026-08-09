@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.FaqPage"
+    Title="FAQ">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Padding="20,14" Spacing="14">
+
+            <Label Text="FAQ / Hilfe"
+                   Style="{StaticResource TitleText}"
+                   Margin="0,0,0,4" />
+
+            <Label Text="Tippe auf eine Frage, um die Antwort ein- oder auszublenden."
+                   TextColor="{DynamicResource SteelGray}"
+                   Opacity="0.85"
+                   FontSize="{DynamicResource UiLabelSize}"
+                   Margin="0,0,0,10" />
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="14"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Welche Zeitformate sind gültig?"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label x:Name="Arrow1"
+                               Grid.Column="1"
+                               Text="▾"
+                               FontSize="{DynamicResource UiTitleSize}"
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.8"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource FieldStroke}"
+                             Opacity="0.35"
+                             IsVisible="{Binding Source={x:Reference Ans1}, Path=IsVisible}" />
+
+                    <VerticalStackLayout x:Name="Ans1"
+                                         IsVisible="False"
+                                         Spacing="8">
+                        <Label Text="Nutze mm:ss.ms, z.B. 1:02.34 oder 12:34.22."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                        <Label Text="Bei falschem Format erscheint eine Fehlermeldung und Speichern ist blockiert."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggle1" />
+                    </Frame.GestureRecognizers>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="14"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Warum kann ich nicht speichern?"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label x:Name="Arrow2"
+                               Grid.Column="1"
+                               Text="▾"
+                               FontSize="{DynamicResource UiTitleSize}"
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.8"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource FieldStroke}"
+                             Opacity="0.35"
+                             IsVisible="{Binding Source={x:Reference Ans2}, Path=IsVisible}" />
+
+                    <VerticalStackLayout x:Name="Ans2"
+                                         IsVisible="False"
+                                         Spacing="8">
+                        <Label Text="Meistens ist das Zeitformat ungültig oder die Kart-Nummer ausserhalb 1–99."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                        <Label Text="Korrigiere die markierten Felder und versuche es erneut."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggle2" />
+                    </Frame.GestureRecognizers>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="14"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Wofür ist Indoor/Outdoor?"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label x:Name="Arrow3"
+                               Grid.Column="1"
+                               Text="▾"
+                               FontSize="{DynamicResource UiTitleSize}"
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.8"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource FieldStroke}"
+                             Opacity="0.35"
+                             IsVisible="{Binding Source={x:Reference Ans3}, Path=IsVisible}" />
+
+                    <VerticalStackLayout x:Name="Ans3"
+                                         IsVisible="False"
+                                         Spacing="8">
+                        <Label Text="Damit du Zeiten unter unterschiedlichen Bedingungen vergleichen kannst."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggle3" />
+                    </Frame.GestureRecognizers>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="14"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Wie funktionieren die Filter in 'Meine Zeiten'?"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label x:Name="Arrow4"
+                               Grid.Column="1"
+                               Text="▾"
+                               FontSize="{DynamicResource UiTitleSize}"
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.8"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource FieldStroke}"
+                             Opacity="0.35"
+                             IsVisible="{Binding Source={x:Reference Ans4}, Path=IsVisible}" />
+
+                    <VerticalStackLayout x:Name="Ans4"
+                                         IsVisible="False"
+                                         Spacing="8">
+                        <Label Text="Du kannst nach Strecke, Zeitraum und Indoor filtern. Die Liste passt sich automatisch an."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggle4" />
+                    </Frame.GestureRecognizers>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="14"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Gehen meine Daten verloren, wenn ich zurückgehe?"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label x:Name="Arrow5"
+                               Grid.Column="1"
+                               Text="▾"
+                               FontSize="{DynamicResource UiTitleSize}"
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.8"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource FieldStroke}"
+                             Opacity="0.35"
+                             IsVisible="{Binding Source={x:Reference Ans5}, Path=IsVisible}" />
+
+                    <VerticalStackLayout x:Name="Ans5"
+                                         IsVisible="False"
+                                         Spacing="8">
+                        <Label Text="Nein. Navigation verändert keine gespeicherten Einträge. Abbrechen speichert nicht."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                    </VerticalStackLayout>
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggle5" />
+                    </Frame.GestureRecognizers>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

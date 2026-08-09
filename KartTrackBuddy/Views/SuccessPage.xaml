@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.SuccessPage"
+    Title="Gespeichert">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Spacing="14" Padding="20,14">
+
+            <Frame BackgroundColor="{StaticResource LimeGreen}"
+                   HeightRequest="64"
+                   WidthRequest="64"
+                   CornerRadius="32"
+                   HasShadow="False"
+                   HorizontalOptions="Center"
+                   Margin="0,8,0,0" />
+
+            <Label Text="Erfolgreich gespeichert!"
+                   TextColor="{StaticResource LimeGreen}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiTitleSize}"
+                   HorizontalOptions="Center"
+                   Margin="0,6,0,0" />
+
+            <Label Text="Deine Rundenzeit wurde hinzugefügt."
+                   TextColor="{DynamicResource SteelGray}"
+                   Opacity="0.85"
+                   HorizontalOptions="Center"
+                   FontSize="{DynamicResource UiSmallSize}"
+                   Margin="0,0,0,10" />
+
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="18"
+                   Margin="0,8,0,0"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Zusammenfassung"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontAttributes="Bold"
+                           FontSize="{DynamicResource UiTitleSize}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12"
+                          RowSpacing="8">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Strecke:"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding TrackName}"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Datum:"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Zeit:"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding TimeText}"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Umgebung:"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Environment}"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontSize="{DynamicResource UiLabelSize}" />
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="Kart:"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontAttributes="Bold"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding KartNumber}"
+                               TextColor="{DynamicResource SteelGray}"
+                               FontSize="{DynamicResource UiLabelSize}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Weitere Rundenzeit hinzufügen"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnAddAnotherClicked"
+                    Margin="0,16,0,0" />
+
+            <Button Text="Zur Übersicht"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnGoTimesClicked"
+                    Margin="0,10,0,0" />
+
+            <Button Text="Zur Startseite"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnGoHomeClicked"
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

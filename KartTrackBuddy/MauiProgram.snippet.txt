@@ -1,0 +1,14 @@
+Add/merge these registrations into your MauiProgram.cs:
+
+using KartTrackBuddy.Services;
+using KartTrackBuddy.Views;
+
+builder.Services.AddSingleton<IDataStore, JsonDataStore>();
+
+builder.Services.AddTransient<HomePage>();
+builder.Services.AddTransient<AddLapTimePage>();
+builder.Services.AddTransient<SuccessPage>();
+builder.Services.AddTransient<MyTimesPage>();
+builder.Services.AddTransient<InfoPage>();
+builder.Services.AddTransient<FaqPage>();
+

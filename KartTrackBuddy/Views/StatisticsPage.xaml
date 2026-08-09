@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+    x:Class="KartTrackBuddy.Views.StatisticsPage"
+    Title="Statistik">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,14" Spacing="16">
+
+            <Label Text="Statistik"
+                   Style="{StaticResource TitleText}" />
+
+            <Label Text="Strecke"
+                   Style="{StaticResource FieldLabel}" />
+
+            <Border Style="{StaticResource FieldContainer}">
+                <Picker ItemsSource="{Binding Tracks}"
+                        SelectedItem="{Binding SelectedTrack}"
+                        Title="Strecke auswählen"
+                        Style="{StaticResource PickerInField}" />
+            </Border>
+
+            <Label Text="Verlauf der Rundenzeiten"
+                   TextColor="{StaticResource SteelGray}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Border Style="{StaticResource FieldContainer}"
+                    HeightRequest="360"
+                    IsVisible="{Binding HasChartData}">
+                <microcharts:ChartView Chart="{Binding LineChart}"
+                                       VerticalOptions="Fill"
+                                       HorizontalOptions="Fill" />
+            </Border>
+
+            <Label Text="Keine Daten vorhanden"
+                   TextColor="{StaticResource SteelGray}"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="{Binding HasNoChartData}"
+                   FontSize="{DynamicResource UiLabelSize}"
+                   Margin="0,12,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

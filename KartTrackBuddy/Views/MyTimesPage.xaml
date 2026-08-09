@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.MyTimesPage"
+    Title="Meine Zeiten">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Padding="20,14" Spacing="14">
+
+            <Label Text="Meine Zeiten"
+                   Style="{StaticResource TitleText}" />
+
+            <!-- ===== FILTER CARD ===== -->
+            <Frame BackgroundColor="{DynamicResource CardDark}"
+                   CornerRadius="16"
+                   Padding="16"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Filter"
+                           TextColor="{DynamicResource SteelGray}"
+                           FontAttributes="Bold"
+                           FontSize="{DynamicResource UiTitleSize}" />
+
+                    <!-- Strecke -->
+                    <Label Text="Strecke"
+                           Style="{StaticResource FieldLabel}" />
+
+                    <Border Style="{StaticResource FieldContainer}">
+                        <Picker ItemsSource="{Binding Tracks}"
+                                SelectedItem="{Binding SelectedTrackFilter}"
+                                Title="Strecke auswählen"
+                                Style="{StaticResource PickerInField}" />
+                    </Border>
+
+                    <!-- Single date -->
+                    <Label Text="Datum"
+                           Style="{StaticResource FieldLabel}"
+                           Margin="0,6,0,0" />
+
+                    <Border Style="{StaticResource FieldContainer}">
+                        <!-- IMPORTANT: This uses your existing FromDate property -->
+                        <DatePicker Date="{Binding FromDate}"
+                                    Style="{StaticResource DatePickerInField}" />
+                    </Border>
+
+                    <!-- Indoor only -->
+                    <Frame BackgroundColor="{DynamicResource FieldDark}"
+                           CornerRadius="14"
+                           Padding="12"
+                           HasShadow="False"
+                           Margin="0,8,0,0">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="10">
+
+                            <Switch IsToggled="{Binding IndoorOnly}" />
+
+                            <Label Grid.Column="1"
+                                   Text="Nur Indoor anzeigen"
+                                   TextColor="{DynamicResource SteelGray}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===== LIST (page scrolls) ===== -->
+            <CollectionView ItemsSource="{Binding Entries}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnEntrySelected"
+                            VerticalScrollBarVisibility="Never">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Spacing="10"
+                                         Padding="0,10">
+                        <Label Text="Noch keine Einträge gefunden."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.85" />
+                        <Label Text="Passe den Filter an oder füge eine neue Zeit hinzu."
+                               TextColor="{DynamicResource SteelGray}"
+                               Opacity="0.6"
+                               FontSize="{DynamicResource UiSmallSize}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="{DynamicResource CardDark}"
+                               CornerRadius="16"
+                               Padding="16"
+                               HasShadow="False">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <Label Text="{Binding TrackName}"
+                                           FontAttributes="Bold"
+                                           FontSize="{DynamicResource UiTitleSize}"
+                                           TextColor="{DynamicResource SteelGray}" />
+
+                                    <Frame Grid.Column="1"
+                                           BackgroundColor="{DynamicResource FieldDark}"
+                                           CornerRadius="999"
+                                           Padding="12,6"
+                                           HasShadow="False">
+                                        <Label Text="{Binding Environment}"
+                                               FontSize="{DynamicResource UiSmallSize}"
+                                               FontAttributes="Bold"
+                                               TextColor="{DynamicResource SteelGray}" />
+                                    </Frame>
+
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*"
+                                      RowDefinitions="Auto,Auto,Auto,Auto"
+                                      ColumnSpacing="12"
+                                      RowSpacing="6">
+
+                                    <Label Grid.Row="0"
+                                           Text="Zeit"
+                                           TextColor="{DynamicResource SteelGray}"
+                                           Opacity="0.6" />
+                                    <Label Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding TimeText}"
+                                           TextColor="{DynamicResource SteelGray}"
+                                           FontAttributes="Bold" />
+
+                                    <Label Grid.Row="1"
+                                           Text="Datum"
+                                           TextColor="{DynamicResource SteelGray}"
+                                           Opacity="0.6" />
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                           TextColor="{DynamicResource SteelGray}" />
+
+                                    <Label Grid.Row="2"
+                                           Text="Kart"
+                                           TextColor="{DynamicResource SteelGray}"
+                                           Opacity="0.6" />
+                                    <Label Grid.Row="2" Grid.Column="1"
+                                           Text="{Binding KartNumber}"
+                                           TextColor="{DynamicResource SteelGray}" />
+
+                                    <Button Grid.Row="3"
+                                            Grid.ColumnSpan="2"
+                                            Text="Bearbeiten"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Clicked="OnEditClicked"
+                                            Margin="0,8,0,0" />
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <!-- ===== FOOTER BUTTON ===== -->
+            <Button Text="Zur Startseite"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnGoHomeClicked"
+                    Margin="0,8,0,8" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

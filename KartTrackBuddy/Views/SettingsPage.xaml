@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="KartTrackBuddy.Views.SettingsPage"
+    Title="Einstellungen">
+
+    <ScrollView BackgroundColor="{DynamicResource BgBlack}">
+        <VerticalStackLayout Spacing="16" Padding="20,14">
+
+            <Label Text="Einstellungen" Style="{StaticResource TitleText}" />
+
+            <Button Text="Daten exportieren"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnExportCsvClicked" />
+
+            <Label Text="Design"
+                   TextColor="{DynamicResource SteelGray}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Picker ItemsSource="{Binding ThemeOptions}"
+                    SelectedItem="{Binding SelectedThemeOption}"
+                    Style="{StaticResource PickerField}" />
+
+            <Label Text="Indoor als Standard"
+                   TextColor="{DynamicResource SteelGray}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Grid ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                <Label Grid.Column="0"
+                       Text="Aus"
+                       TextColor="{DynamicResource SteelGray}"
+                       VerticalTextAlignment="Center"
+                       FontSize="{DynamicResource UiLabelSize}" />
+
+                <Switch Grid.Column="1"
+                        IsToggled="{Binding IndoorDefault}" />
+
+                <Label Grid.Column="2"
+                       Text="Ein"
+                       TextColor="{DynamicResource SteelGray}"
+                       VerticalTextAlignment="Center"
+                       FontSize="{DynamicResource UiLabelSize}" />
+            </Grid>
+
+            <Label Text="Standard-Strecke"
+                   TextColor="{DynamicResource SteelGray}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Picker ItemsSource="{Binding Tracks}"
+                    SelectedItem="{Binding DefaultTrack}"
+                    Style="{StaticResource PickerField}" />
+
+            <Label Text="Textgrösse"
+                   TextColor="{DynamicResource SteelGray}"
+                   FontAttributes="Bold"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                <Label Grid.Column="0"
+                       Text="A"
+                       TextColor="{DynamicResource SteelGray}"
+                       VerticalTextAlignment="Center"
+                       FontSize="{DynamicResource UiSmallSize}" />
+
+                <Slider Grid.Column="1"
+                        Minimum="12"
+                        Maximum="26"
+                        Value="{Binding TextSize}"
+                        MinimumTrackColor="{DynamicResource ElectricBlue}" />
+
+                <Label Grid.Column="2"
+                       Text="A"
+                       TextColor="{DynamicResource SteelGray}"
+                       VerticalTextAlignment="Center"
+                       FontSize="{DynamicResource UiTitleSize}" />
+            </Grid>
+
+            <Label Text="{Binding PreviewText}"
+                   TextColor="{DynamicResource SteelGray}"
+                   FontSize="{DynamicResource UiLabelSize}" />
+
+            <Button Text="Zurück zur Startseite"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
